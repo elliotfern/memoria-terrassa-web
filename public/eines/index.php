@@ -24,7 +24,7 @@ const DIRECTORI_BASE =
 '/home/elliot/Imatges/01.Expedients_consells-guerra';
 
 const DIRECTORI_SCRIPTS =
-'/var/www/memoriaterrassa_cat/scripts_pdf';
+'/var/www/memoria-terrassa-web/scripts_pdf';
 
 const PYTHON = '/usr/bin/python3';
 
