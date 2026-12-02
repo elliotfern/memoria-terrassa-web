@@ -32,7 +32,7 @@
     "eslint": "^10.15.0",
     "globals": "^17.11.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.1",
+    "lint-staged": "^17.6.3",
     "style-loader": "^4.0.0",
     "swc-loader": "^0.2.7",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
