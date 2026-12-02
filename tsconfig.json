@@ -12,10 +12,14 @@
     "rootDir": "./src/",
     "sourceMap": false,
     "types": ["node"],
-    "forceConsistentCasingInFileNames": true,
-    "typeRoots": ["./node_modules/@types", "src/frontend/types"]
+    "forceConsistentCasingInFileNames": true
   },
-
-  "include": ["src", "src/types/**/*.d.ts", "src/frontend", "src/frontend/types/global.d.ts", "src/frontend/types"],
+  "include": [
+    "src",
+    "src/types/**/*.d.ts",
+    "src/frontend",
+    "src/frontend/types/global.d.ts",
+    "src/frontend/types"
+  ],
   "exclude": ["node_modules"]
 }

@@ -7,49 +7,47 @@ const dotenv = require('dotenv');
 
 const nodeEnv = process.env.NODE_ENV || 'local';
 
-/**
- * 🔥 SOLO usamos dotenv en local / desarrollo
- * En CI o producción confiamos en process.env del sistema
- */
-
 const envFiles = {
   local: '.env.local',
   development: '.env.dev',
   test: '.env.test',
+  production: '.env.prod',
 };
-
-let env = {};
 
 const envFile = envFiles[nodeEnv];
 
 if (envFile) {
-  const result = dotenv.config({
-    path: envFile,
-  });
+  const envFilePath = path.resolve(__dirname, envFile);
+  const fs = require('fs');
 
-  if (result.error) {
-    throw new Error(`❌ Error loading ${envFile}`);
+  // El archivo es opcional: CI y producción pueden usar variables del sistema.
+  if (fs.existsSync(envFilePath)) {
+    const result = dotenv.config({
+      path: envFilePath,
+      override: false,
+    });
+
+    if (result.error) {
+      throw new Error(`Error loading ${envFile}: ${result.error.message}`);
+    }
   }
-
-  env = result.parsed || {};
-} else {
-  // Production / GitHub Actions
-  env = process.env;
 }
 
 /**
- * 🔥 SOLO variables permitidas
+ * Solo exponemos variables expresamente autorizadas.
+ * Las variables del sistema tienen prioridad sobre los archivos .env.
  */
 const allowedKeys = ['API_BASE_URL', 'APP_ENV', 'DOMAIN_IMG', 'DOMAIN_WEB'];
 
 const envKeys = allowedKeys.reduce((acc, key) => {
-  const value = env[key];
+  const value = process.env[key];
 
-  if (value === undefined || value === null || value === '') {
-    throw new Error(`❌ Missing required env var: ${key}`);
+  if (value === undefined || value === null || value.trim() === '') {
+    throw new Error(`Missing required env var: ${key}`);
   }
 
   acc[`process.env.${key}`] = JSON.stringify(value);
+
   return acc;
 }, {});
 

@@ -9,7 +9,6 @@
     "lint:fix": "eslint . --fix",
     "dev": "npm run lint && NODE_ENV=local webpack --mode development",
     "build": "npm run lint && NODE_ENV=production webpack --mode production",
-    "build:local-prod": "npm run lint && NODE_ENV=production dotenv run -f .env.prod -- webpack --mode production",
     "test": "vendor/bin/phpunit --testdox --colors=always",
     "prepare": "husky"
   },
