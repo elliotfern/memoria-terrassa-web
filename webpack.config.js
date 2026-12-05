@@ -1,9 +1,12 @@
-/* eslint-disable */
-// @ts-nocheck
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const path = require('path');
-const webpack = require('webpack');
-const dotenv = require('dotenv');
+import webpack from 'webpack';
+import dotenv from 'dotenv';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const nodeEnv = process.env.NODE_ENV || 'local';
 
@@ -18,7 +21,6 @@ const envFile = envFiles[nodeEnv];
 
 if (envFile) {
   const envFilePath = path.resolve(__dirname, envFile);
-  const fs = require('fs');
 
   // El archivo es opcional: CI y producción pueden usar variables del sistema.
   if (fs.existsSync(envFilePath)) {
@@ -51,7 +53,7 @@ const envKeys = allowedKeys.reduce((acc, key) => {
   return acc;
 }, {});
 
-module.exports = {
+export default {
   entry: '/src/frontend/main.ts',
 
   mode: nodeEnv === 'production' ? 'production' : 'development',
@@ -79,7 +81,7 @@ module.exports = {
               parser: {
                 syntax: 'typescript',
               },
-              target: 'es2021',
+              target: 'esnext',
             },
             module: {
               type: 'es6',
@@ -95,14 +97,8 @@ module.exports = {
   },
 
   plugins: [
-    /**
-     * 🔥 Inyección segura de env vars
-     */
     new webpack.DefinePlugin(envKeys),
 
-    /**
-     * compatibilidad con process en frontend
-     */
     new webpack.ProvidePlugin({
       process: 'process/browser',
     }),
