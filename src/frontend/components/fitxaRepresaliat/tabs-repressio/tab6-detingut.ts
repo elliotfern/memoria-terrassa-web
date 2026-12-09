@@ -89,8 +89,8 @@ function renderFitxaProcessat(dada: DetingutProcesat, lang: string): string {
   const observacions = valorTextDesconegut(dada.observacions, 1, l);
 
   //Dades tècniques
-  const persona_data_digitalitzacio = valorTextDesconegut(dada.persona_data_digitalitzacio, 5, l);
-  const persona_digitalitzador = formatDatesForm(dada.persona_digitalitzador);
+  const persona_data_digitalitzacio = formatDatesForm(dada.persona_data_digitalitzacio);
+  const persona_digitalitzador = valorTextDesconegut(dada.persona_digitalitzador, 5);
   const persona_introductor = valorTextDesconegut(dada.persona_introductor, 5, l);
 
   return `
@@ -147,12 +147,27 @@ function renderFitxaProcessat(dada: DetingutProcesat, lang: string): string {
         <p><span class="marro2">${t(LABELS_JUD, 'observations', l)}</span> <span class="blau1">${observacions}</span></p>
       </div>
 
-      <div style="margin-top:45px">
-        <h5><span class="negreta blau1">${t(LABELS_JUD, 's6_title', l)}</span></h5>
-          <p><span class="marro2">${t(LABELS_JUD, 'persona_digitalitzadcor', l)}</span> <span class="blau1">${persona_digitalitzador}</span></p>
-          <p><span class="marro2">${t(LABELS_JUD, 'persona_data', l)}</span> <span class="blau1">${persona_data_digitalitzacio}</span></p>
-          <p><span class="marro2">${t(LABELS_JUD, 'persona_introductor', l)}</span> <span class="blau1">${persona_introductor}</span></p>
-       </div>
+      <div style="margin-top: 45px; background-color: #c2af96; color: black; padding: 20px; border-radius: 5px;">
+          <h5 style="color: black; font-weight: bold;">
+              ${t(LABELS_JUD, 's6_title', l)}
+          </h5>
+
+          <p>
+              ${t(LABELS_JUD, 'persona_digitalitzadcor', l)}
+              <strong>${persona_digitalitzador}</strong>
+          </p>
+
+          <p>
+              ${t(LABELS_JUD, 'persona_data', l)}
+              <strong>${persona_data_digitalitzacio}</strong>
+          </p>
+
+          <p style="margin-bottom: 0;">
+              ${t(LABELS_JUD, 'persona_introductor', l)}
+              <strong>${persona_introductor}</strong>
+          </p>
+      </div>
+
     </section>
   `;
 }

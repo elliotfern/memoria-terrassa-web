@@ -60,9 +60,7 @@ export interface DetingutProcesat {
   observacions?: Nullable<string>;
 
   // Dades tècniques
-  persona_digitalitzacio: number;
   persona_data_digitalitzacio: string;
-  persona_introduccio_dades: number;
   persona_digitalitzador: string;
   persona_introductor: string;
 }

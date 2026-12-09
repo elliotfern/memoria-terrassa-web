@@ -134,9 +134,17 @@ $anyDetingut = !empty($data['anyDetingut']) ? $data['anyDetingut'] : NULL;
 $lloc_detencio = !empty($data['lloc_detencio']) ? $data['lloc_detencio'] : NULL;
 $num_registre = !empty($data['num_registre']) ? $data['num_registre'] : NULL;
 
-$persona_digitalitzacio = !empty($data['persona_digitalitzacio']) ? $data['persona_digitalitzacio'] : NULL;
-$persona_data_digitalitzacio = !empty($data['persona_data_digitalitzacio']) ? $data['persona_data_digitalitzacio'] : NULL;
-$persona_introduccio_dades = !empty($data['persona_introduccio_dades']) ? $data['persona_introduccio_dades'] : NULL;
+$persona_digitalitzacio = !isset($data['persona_digitalitzacio']) || $data['persona_digitalitzacio'] === ''
+    ? NULL
+    : $data['persona_digitalitzacio'];
+
+$persona_data_digitalitzacio = !isset($data['persona_data_digitalitzacio']) || $data['persona_data_digitalitzacio'] === ''
+    ? NULL
+    : $data['persona_data_digitalitzacio'];
+
+$persona_introduccio_dades = !isset($data['persona_introduccio_dades']) || $data['persona_introduccio_dades'] === ''
+    ? NULL
+    : $data['persona_introduccio_dades'];
 
 
 // Conectar a la base de datos con PDO (asegúrate de modificar los detalles de la conexión)
