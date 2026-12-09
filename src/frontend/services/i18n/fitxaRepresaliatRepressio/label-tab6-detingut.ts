@@ -1,6 +1,43 @@
 import { makeDict } from '../i18n';
 
-type JudKeys = 's1_title' | 'arrestDate' | 'arrestPlace' | 's2_title' | 'procedureType' | 'trialType' | 'caseNumber' | 'ageAtArrest' | 'startYear' | 'endYear' | 'processStartDate' | 'sentenceDate' | 's3_title' | 'sentence' | 'penalty' | 'commutation' | 's4_title' | 'court' | 'investigatingJudge' | 'investigatingSecretary' | 'hearingDate' | 'hearingCity' | 'courtPresident' | 'defenseCounsel' | 'prosecutor' | 'reportingJudge' | 'courtMembers' | 'charge' | 'charge2' | 'chargeWitness' | 's5_title' | 'observations' | 'years'; // sufijo "años"
+type JudKeys =
+  | 's1_title'
+  | 'arrestDate'
+  | 'arrestPlace'
+  | 's2_title'
+  | 'procedureType'
+  | 'trialType'
+  | 'caseNumber'
+  | 'ageAtArrest'
+  | 'startYear'
+  | 'endYear'
+  | 'processStartDate'
+  | 'sentenceDate'
+  | 's3_title'
+  | 'sentence'
+  | 'penalty'
+  | 'commutation'
+  | 's4_title'
+  | 'court'
+  | 'investigatingJudge'
+  | 'investigatingSecretary'
+  | 'hearingDate'
+  | 'hearingCity'
+  | 'courtPresident'
+  | 'defenseCounsel'
+  | 'prosecutor'
+  | 'reportingJudge'
+  | 'courtMembers'
+  | 'charge'
+  | 'charge2'
+  | 'chargeWitness'
+  | 's5_title'
+  | 'observations'
+  | 'years'
+  | 's6_title'
+  | 'persona_digitalitzadcor'
+  | 'persona_data'
+  | 'persona_introductor';
 
 export const LABELS_JUD = makeDict<JudKeys>({
   ca: {
@@ -37,6 +74,10 @@ export const LABELS_JUD = makeDict<JudKeys>({
     s5_title: '5) Altres dades:',
     observations: 'Observacions:',
     years: 'anys',
+    s6_title: '6) Dades tècniques de la digitalització:',
+    persona_digitalitzadcor: 'Digitalitzador del consell de guerra:',
+    persona_data: 'Data de la digitalització:',
+    persona_introductor: 'Investigador responsable de la introducció de dades:',
   },
   es: {
     s1_title: '1) Datos sobre la detención',
@@ -59,7 +100,8 @@ export const LABELS_JUD = makeDict<JudKeys>({
     court: 'Juzgado:',
     investigatingJudge: 'Juez instructor:',
     investigatingSecretary: 'Secretario instructor:',
-    hearingDate: 'Fecha de la vista para sentencia del procedimiento judicial (o consejo de guerra):',
+    hearingDate:
+      'Fecha de la vista para sentencia del procedimiento judicial (o consejo de guerra):',
     hearingCity: 'Ciudad del procedimiento judicial/consejo de guerra:',
     courtPresident: 'Presidente del tribunal:',
     defenseCounsel: 'Abogado defensor:',
@@ -72,6 +114,10 @@ export const LABELS_JUD = makeDict<JudKeys>({
     s5_title: '5) Otros datos:',
     observations: 'Observaciones:',
     years: 'años',
+    s6_title: '6) Datos técnicos de la digitalización:',
+    persona_digitalitzadcor: 'Digitalizador del consejo de guerra:',
+    persona_data: 'Fecha de digitalización:',
+    persona_introductor: 'Investigador responsable de la introducción de datos:',
   },
   en: {
     s1_title: '1) Arrest data',
@@ -107,6 +153,10 @@ export const LABELS_JUD = makeDict<JudKeys>({
     s5_title: '5) Other data:',
     observations: 'Observations:',
     years: 'years',
+    s6_title: '6) Technical digitisation data:',
+    persona_digitalitzadcor: 'Digitisation operator of the court-martial:',
+    persona_data: 'Digitisation date:',
+    persona_introductor: 'Researcher responsible for data entry:',
   },
   fr: {
     s1_title: '1) Données sur l’arrestation',
@@ -142,6 +192,10 @@ export const LABELS_JUD = makeDict<JudKeys>({
     s5_title: '5) Autres données :',
     observations: 'Observations :',
     years: 'ans',
+    s6_title: '6) Données techniques de la numérisation :',
+    persona_digitalitzadcor: 'Responsable de la numérisation du conseil de guerre :',
+    persona_data: 'Date de la numérisation :',
+    persona_introductor: 'Chercheur responsable de la saisie des données :',
   },
   it: {
     s1_title: '1) Dati sull’arresto',
@@ -177,6 +231,10 @@ export const LABELS_JUD = makeDict<JudKeys>({
     s5_title: '5) Altri dati:',
     observations: 'Osservazioni:',
     years: 'anni',
+    s6_title: '6) Dati tecnici della digitalizzazione:',
+    persona_digitalitzadcor: 'Responsabile della digitalizzazione del consiglio di guerra:',
+    persona_data: 'Data della digitalizzazione:',
+    persona_introductor: 'Ricercatore responsabile dell’inserimento dei dati:',
   },
   pt: {
     s1_title: '1) Dados sobre a detenção',
@@ -212,5 +270,9 @@ export const LABELS_JUD = makeDict<JudKeys>({
     s5_title: '5) Outros dados:',
     observations: 'Observações:',
     years: 'anos',
+    s6_title: '6) Dados técnicos da digitalização:',
+    persona_digitalitzadcor: 'Responsável pela digitalização do conselho de guerra:',
+    persona_data: 'Data da digitalização:',
+    persona_introductor: 'Investigador responsável pela introdução dos dados:',
   },
 });

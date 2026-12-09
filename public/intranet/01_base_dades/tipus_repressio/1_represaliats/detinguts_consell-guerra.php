@@ -361,6 +361,37 @@
                     <textarea class="form-control" id="observacions" name="observacions" rows="4"></textarea>
                 </div>
 
+                <h4>Fitxa tècnica de la digitalització</h4>
+
+                <div class="col-md-4 mb-4">
+                    <label for="persona_digitalitzacio" class="form-label negreta">
+                        Digitalitzador del Consell de Guerra:
+                    </label>
+
+                    <select
+                        class="form-control"
+                        id="persona_digitalitzacio"
+                        name="persona_digitalitzacio">
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <label for="persona_data_digitalitzacio" class="form-label negreta">Data digitalització del consell de guerra:</label>
+                    <input type="date" class="form-control" id="persona_data_digitalitzacio" name="persona_data_digitalitzacio" value="">
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <label for="persona_introduccio_dades" class="form-label negreta">
+                        Investigador introducció de dades del Consell de Guerra:
+                    </label>
+
+                    <select
+                        class="form-control"
+                        id="persona_introduccio_dades"
+                        name="persona_introduccio_dades">
+                    </select>
+                </div>
+
                 <h4>CAMPS ANTICS A ELIMINAR</h4>
 
                 <div class="col-md-4 mb-4">

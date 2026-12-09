@@ -57,7 +57,10 @@ if ($slug === 'fitxaRepressio') {
     sentencia,
     commutacio,
     observacions,
-    anyDetingut
+    anyDetingut,
+    persona_digitalitzacio,
+    persona_data_digitalitzacio,
+    persona_introduccio_dades
     FROM db_processats
     WHERE idPersona = :idPersona";
 
@@ -131,7 +134,13 @@ if ($slug === 'fitxaRepressio') {
             pe.pena_ca AS pena,
             p.commutacio,
             p.observacions,
-            p.anyDetingut
+            p.anyDetingut,
+            p.persona_digitalitzacio,
+	        p.persona_data_digitalitzacio,
+	        p.persona_introduccio_dades,
+            u1.nom AS persona_digitalitzador,
+            u2.nom AS persona_introductor
+
         FROM db_processats AS p
         LEFT JOIN aux_procediment_judicial AS pj
             ON p.tipus_procediment = pj.id
@@ -151,6 +160,9 @@ if ($slug === 'fitxaRepressio') {
             ON p.sentencia = se.id
         LEFT JOIN aux_penes AS pe
             ON p.pena = pe.id
+
+        LEFT JOIN auth_users AS u1 ON p.persona_digitalitzacio = u1.id
+        LEFT JOIN auth_users AS u2 ON p.persona_introduccio_dades = u2.id
         WHERE p.idPersona = :id
         ORDER BY p.data_inici_proces";
 
@@ -442,7 +454,11 @@ if ($slug === 'fitxaRepressio') {
     p.sentencia,
     p.pena,
     p.commutacio,
-    p.observacions
+    p.observacions,
+    p.persona_digitalitzacio,
+    p.persona_data_digitalitzacio,
+    p.persona_introduccio_dades
+
     FROM db_processats AS p
     WHERE p.id = :id";
 

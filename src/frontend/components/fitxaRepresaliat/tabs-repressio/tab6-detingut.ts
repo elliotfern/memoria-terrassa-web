@@ -88,6 +88,11 @@ function renderFitxaProcessat(dada: DetingutProcesat, lang: string): string {
   const acusacio2 = valorTextDesconegut(dada.acusacio_2, 5, l);
   const observacions = valorTextDesconegut(dada.observacions, 1, l);
 
+  //Dades tècniques
+  const persona_data_digitalitzacio = valorTextDesconegut(dada.persona_data_digitalitzacio, 5, l);
+  const persona_digitalitzador = formatDatesForm(dada.persona_digitalitzador);
+  const persona_introductor = valorTextDesconegut(dada.persona_introductor, 5, l);
+
   return `
     <section class="negreta raleway mb-5">
 
@@ -142,6 +147,12 @@ function renderFitxaProcessat(dada: DetingutProcesat, lang: string): string {
         <p><span class="marro2">${t(LABELS_JUD, 'observations', l)}</span> <span class="blau1">${observacions}</span></p>
       </div>
 
+      <div style="margin-top:45px">
+        <h5><span class="negreta blau1">${t(LABELS_JUD, 's4_title', l)}</span></h5>
+          <p><span class="marro2">${t(LABELS_JUD, 'persona_digitalitzadcor', l)}</span> <span class="blau1">${persona_digitalitzador}</span></p>
+          <p><span class="marro2">${t(LABELS_JUD, 'persona_data', l)}</span> <span class="blau1">${persona_data_digitalitzacio}</span></p>
+          <p><span class="marro2">${t(LABELS_JUD, 'persona_introductor', l)}</span> <span class="blau1">${persona_introductor}</span></p>
+       </div>
     </section>
   `;
 }

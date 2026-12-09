@@ -37,6 +37,10 @@ interface Fitxa {
   ponents?: Array<number>;
   tribunals_vocals?: Array<number>;
   testimonis_acusacions?: Array<number>;
+
+  persona_digitalitzacio: number;
+  persona_data_digitalitzacio: string;
+  persona_introduccio_dades: number;
 }
 
 interface EspaiRow {
@@ -406,6 +410,15 @@ export async function formDetingutConsellGuerra(idRepresaliat: number, id?: numb
   await auxiliarSelect(data?.sentencia, 'sentencies', 'sentencia', 'sentencia_ca');
   await auxiliarSelect(data?.pena, 'penes', 'pena', 'pena_ca');
   await auxiliarSelect(data?.copia_exp, 'digitalitzat', 'copia_exp', 'nom');
+
+  await auxiliarSelect(data?.persona_digitalitzacio, 'usuaris', 'persona_digitalitzacio', 'nom');
+  await auxiliarSelect(
+    data?.persona_introduccio_dades,
+    'usuaris',
+    'persona_introduccio_dades',
+    'nom'
+  );
+
   await auxiliarMultiSelect(
     data?.jutges_instructors,
     'jutges_instructors',

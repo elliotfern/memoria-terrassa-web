@@ -134,6 +134,11 @@ $anyDetingut = !empty($data['anyDetingut']) ? $data['anyDetingut'] : NULL;
 $lloc_detencio = !empty($data['lloc_detencio']) ? $data['lloc_detencio'] : NULL;
 $num_registre = !empty($data['num_registre']) ? $data['num_registre'] : NULL;
 
+$persona_digitalitzacio = !empty($data['persona_digitalitzacio']) ? $data['persona_digitalitzacio'] : NULL;
+$persona_data_digitalitzacio = !empty($data['persona_data_digitalitzacio']) ? $data['persona_data_digitalitzacio'] : NULL;
+$persona_introduccio_dades = !empty($data['persona_introduccio_dades']) ? $data['persona_introduccio_dades'] : NULL;
+
+
 // Conectar a la base de datos con PDO (asegúrate de modificar los detalles de la conexión)
 try {
 
@@ -145,12 +150,12 @@ try {
     idPersona, tipus_procediment, tipus_judici, num_causa,
     data_inici_proces, secretari_instructor, jutjat, any_inicial,
     any_final, consell_guerra_data, lloc_consell_guerra, ponent, tribunal_vocals, acusacio, acusacio_2, testimoni_acusacio,
-    sentencia_data, sentencia, pena, commutacio, observacions, anyDetingut, data_detencio, lloc_detencio, num_registre, copia_exp
+    sentencia_data, sentencia, pena, commutacio, observacions, anyDetingut, data_detencio, lloc_detencio, num_registre, copia_exp, persona_digitalitzacio, persona_data_digitalitzacio, persona_introduccio_dades
         ) VALUES (
     :idPersona, :tipus_procediment, :tipus_judici, :num_causa,
     :data_inici_proces, :secretari_instructor, :jutjat, :any_inicial,
     :any_final, :consell_guerra_data, :lloc_consell_guerra, :ponent, :tribunal_vocals, :acusacio, :acusacio_2, :testimoni_acusacio,
-    :sentencia_data, :sentencia, :pena, :commutacio, :observacions, :anyDetingut, :data_detencio, :lloc_detencio, :num_registre, :copia_exp
+    :sentencia_data, :sentencia, :pena, :commutacio, :observacions, :anyDetingut, :data_detencio, :lloc_detencio, :num_registre, :copia_exp, :persona_digitalitzacio, :persona_data_digitalitzacio, :persona_introduccio_dades
 )";
 
     // Preparar la consulta
@@ -183,6 +188,10 @@ try {
     $stmt->bindParam(':anyDetingut', $anyDetingut, PDO::PARAM_STR);
     $stmt->bindParam(':num_registre', $num_registre, PDO::PARAM_STR);
     $stmt->bindParam(':copia_exp', $copia_exp, PDO::PARAM_INT);
+
+     $stmt->bindParam(':persona_digitalitzacio', $persona_digitalitzacio, PDO::PARAM_INT);
+    $stmt->bindParam(':persona_data_digitalitzacio', $persona_data_digitalitzacio, PDO::PARAM_STR);
+    $stmt->bindParam(':persona_introduccio_dades', $persona_introduccio_dades, PDO::PARAM_INT);
 
     // Ejecutar la consulta
     $stmt->execute();
