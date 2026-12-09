@@ -1,20 +1,32 @@
-export async function fetchData<T>(url: string, init?: RequestInit & { noCache?: boolean }): Promise<T> {
-  const withBuster = init?.noCache ? `${url}${url.includes('?') ? '&' : '?'}_=${Date.now()}` : url;
+export interface FetchDataOptions extends RequestInit {
+  noCache?: boolean;
+}
 
-  const resp = await fetch(withBuster, {
-    ...init,
-    cache: init?.noCache ? 'no-store' : init?.cache,
-    headers: {
-      method: 'GET',
-      ...(init?.headers || {}),
-      ...(init?.noCache
-        ? {
-            'Cache-Control': 'no-store, no-cache, must-revalidate',
-            Pragma: 'no-cache',
-          }
-        : {}),
-    },
+export async function fetchData<T>(url: string, init?: FetchDataOptions): Promise<T> {
+  const { noCache = false, ...requestInit } = init ?? {};
+
+  const requestUrl = noCache ? `${url}${url.includes('?') ? '&' : '?'}_=${Date.now()}` : url;
+
+  const headers = new Headers(requestInit.headers);
+
+  if (noCache) {
+    headers.set('Cache-Control', 'no-store, no-cache, must-revalidate');
+    headers.set('Pragma', 'no-cache');
+  }
+
+  const response = await fetch(requestUrl, {
+    ...requestInit,
+    ...(noCache
+      ? {
+          cache: 'no-store' as RequestCache,
+          headers,
+        }
+      : {}),
   });
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-  return resp.json() as Promise<T>;
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  return (await response.json()) as T;
 }

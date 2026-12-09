@@ -1,16 +1,15 @@
-export async function fetchDataGet<T>(relativeUrl: string): Promise<T | null> {
+import { fetchData } from '../api/api';
+
+export async function fetchDataGet<T>(relativeUrl: string, noCache = false): Promise<T | null> {
   try {
-    const response = await fetch(relativeUrl, {
+    return await fetchData<T>(relativeUrl, {
       method: 'GET',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      noCache,
     });
-    if (!response.ok) {
-      console.error('Error en la respuesta HTTP', response.status);
-      return null;
-    }
-    const result = await response.json();
-    return result as T;
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Error en fetchDataGet:', error);
     return null;
   }
