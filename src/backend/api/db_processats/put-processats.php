@@ -166,7 +166,7 @@ try {
             anyDetingut = :anyDetingut,
             lloc_detencio = :lloc_detencio,
             data_detencio = :data_detencio,
-            num_registre = :num_registre
+            num_registre = :num_registre,
             persona_digitalitzacio = :persona_digitalitzacio, 
             persona_data_digitalitzacio = :persona_data_digitalitzacio,
             persona_introduccio_dades = :persona_introduccio_dades

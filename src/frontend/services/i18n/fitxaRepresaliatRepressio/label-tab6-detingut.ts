@@ -75,9 +75,9 @@ export const LABELS_JUD = makeDict<JudKeys>({
     observations: 'Observacions:',
     years: 'anys',
     s6_title: '6) Dades tècniques de la digitalització:',
-    persona_digitalitzadcor: 'Digitalitzador del consell de guerra:',
+    persona_digitalitzadcor: 'Digitalitzador/a del consell de guerra:',
     persona_data: 'Data de la digitalització:',
-    persona_introductor: 'Investigador responsable de la introducció de dades:',
+    persona_introductor: 'Investigador/a responsable de la introducció de dades:',
   },
   es: {
     s1_title: '1) Datos sobre la detención',
@@ -115,9 +115,9 @@ export const LABELS_JUD = makeDict<JudKeys>({
     observations: 'Observaciones:',
     years: 'años',
     s6_title: '6) Datos técnicos de la digitalización:',
-    persona_digitalitzadcor: 'Digitalizador del consejo de guerra:',
+    persona_digitalitzadcor: 'Digitalizador/a del consejo de guerra:',
     persona_data: 'Fecha de digitalización:',
-    persona_introductor: 'Investigador responsable de la introducción de datos:',
+    persona_introductor: 'Investigador/a responsable de la introducción de datos:',
   },
   en: {
     s1_title: '1) Arrest data',
