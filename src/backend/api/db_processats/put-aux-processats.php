@@ -76,7 +76,8 @@ if ($slug === 'jutgesInstructors') {
     $nom = trim($data['nom']);
     $cognoms = trim($data['cognoms']);
     $carrec = trim($data['carrec']);
-      $biografia = $data['biografia'];
+    $biografia = $data['biografia'];
+    $slug = $data['slug'];
 
     try {
 
@@ -85,7 +86,8 @@ if ($slug === 'jutgesInstructors') {
                     nom = :nom,
                     cognoms = :cognoms,
                     carrec = :carrec,
-                    biografia = :biografia
+                    biografia = :biografia,
+                    slug = :slug
                 WHERE id = :id";
 
         $stmt = $conn->prepare($sql);
@@ -95,6 +97,7 @@ if ($slug === 'jutgesInstructors') {
         $stmt->bindParam(':cognoms', $cognoms, PDO::PARAM_STR);
         $stmt->bindParam(':carrec', $carrec, PDO::PARAM_STR);
          $stmt->bindParam(':biografia', $biografia, PDO::PARAM_STR);
+          $stmt->bindParam(':slug', $slug, PDO::PARAM_STR);
 
         $stmt->execute();
 

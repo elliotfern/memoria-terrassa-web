@@ -207,7 +207,8 @@ if ($slug === 'fitxaRepressio') {
                     j.id,
                     j.nom,
                     j.cognoms,
-                    j.carrec
+                    j.carrec,
+                    j.slug
                 FROM db_processats_jutges_instructors AS pj
                 INNER JOIN aux_jutges_instructors AS j
                     ON j.id = pj.jutge_id
@@ -617,7 +618,7 @@ if ($slug === 'fitxaRepressio') {
     $db = new Database();
 
     $query = "SELECT 
-    j.id, j.cognoms, j.nom, j.carrec, j.biografia
+    j.id, j.cognoms, j.nom, j.carrec, j.biografia, j.slug
     FROM aux_jutges_instructors AS j
     WHERE j.id = :id
     LIMIT 1";

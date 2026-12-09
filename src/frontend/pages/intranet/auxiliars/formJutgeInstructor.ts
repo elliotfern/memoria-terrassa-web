@@ -2,6 +2,7 @@ import { transmissioDadesDB } from '../../../services/fetchData/transmissioDades
 import { fetchDataGet } from '../../../services/fetchData/fetchDataGet';
 import { renderFormInputs } from '../../../services/fetchData/renderInputsForm';
 import { getIsAdmin } from '../../../services/auth/getIsAdmin';
+import 'trix'; // carga Trix (extiende el DOM con <trix-editor>)
 
 interface Fitxa {
   [key: string]: unknown;
@@ -74,17 +75,13 @@ export async function formJutgeInstructor(isUpdate: boolean, id?: number) {
 
     if (isAdmin) {
       // Contenido de biografías (acepta camelCase o snake_case según venga)
-      const biografia = (data.biografia as string) ?? (data.biografia as string) ?? '';
+      const biografia = (data.biografia as string) ?? '';
 
       // IDs de tus inputs (coinciden con tu HTML)
       const INPUT_CA = 'biografia';
 
       // Carga robusta en Trix (después de que Trix se haya inicializado)
       await setTrixHTML(INPUT_CA, biografia);
-
-      // Re-selecciona form y botón (por si renderFormInputs reemplazó nodos)
-      const biografiaForm = document.getElementById('biografia') as HTMLFormElement | null;
-      if (!biografiaForm) return;
     }
 
     btnForm.textContent = 'Modificar dades';

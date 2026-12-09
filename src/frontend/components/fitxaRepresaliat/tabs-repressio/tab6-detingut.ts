@@ -9,19 +9,65 @@ type PersonaRelacionada = {
   nom?: string | null;
   cognoms?: string | null;
   carrec?: string | null;
+  slug?: string | null;
 };
 
-function renderPersones(list?: PersonaRelacionada[] | null): string {
+type CategoriaPersona =
+  | 'jutgeInstructor'
+  | 'defensor'
+  | 'fiscal'
+  | 'ponent'
+  | 'tribunalVocal'
+  | 'testimoniAcusacio'
+  | 'secretariInstructor'
+  | 'presidentTribunal';
+
+const RUTES_PERSONES: Partial<
+  Record<CategoriaPersona, (persona: PersonaRelacionada) => string | null>
+> = {
+  jutgeInstructor: (persona) =>
+    persona.slug
+      ? `https://memoriaterrassa.cat/victimaris/jutge/${encodeURIComponent(persona.slug)}`
+      : null,
+};
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (char) => {
+    const entities: Record<string, string> = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    };
+
+    return entities[char] ?? char;
+  });
+}
+
+function renderPersones(list?: PersonaRelacionada[] | null, categoria?: CategoriaPersona): string {
   if (!Array.isArray(list) || list.length === 0) return '-';
 
-  return list
-    .map((p) => {
-      const nom = p.nom ?? '';
-      const cognoms = p.cognoms ?? '';
-      const carrec = p.carrec ? ` (${p.carrec})` : '';
-      const text = `${nom} ${cognoms}`.trim();
+  const crearRuta = categoria ? RUTES_PERSONES[categoria] : undefined;
 
-      return `${text}${carrec}`;
+  return list
+    .map((persona) => {
+      const nom = `${persona.nom ?? ''} ${persona.cognoms ?? ''}`.trim();
+      const text = escapeHtml(nom);
+      const carrec = persona.carrec ? ` (${escapeHtml(persona.carrec)})` : '';
+
+      // Sin slug, mostrar únicamente texto.
+      if (!persona.slug?.trim() || !crearRuta) {
+        return `${text}${carrec}`;
+      }
+
+      const ruta = crearRuta(persona);
+
+      if (!ruta) {
+        return `${text}${carrec}`;
+      }
+
+      return `<a href="${escapeHtml(ruta)}">${text}</a>${carrec}`;
     })
     .join('; ');
 }
@@ -74,7 +120,7 @@ function renderFitxaProcessat(dada: DetingutProcesat, lang: string): string {
   const ponent = renderPersones(dada.ponents);
   const tribunalVocals = renderPersones(dada.tribunals_vocals);
   const testimoniAcusacio = renderPersones(dada.testimonis_acusacions);
-  const jutgeInstructor = renderPersones(dada.jutges_instructors);
+  const jutgeInstructor = renderPersones(dada.jutges_instructors, 'jutgeInstructor');
   const secretariInstructor = renderPersones(dada.secretaris_instructors);
   const presidentTribunal = renderPersones(dada.presidents_tribunal);
 
