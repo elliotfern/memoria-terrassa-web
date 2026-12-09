@@ -37,7 +37,9 @@ type JudKeys =
   | 's6_title'
   | 'persona_digitalitzadcor'
   | 'persona_data'
-  | 'persona_introductor';
+  | 'persona_introductor'
+  | 'arxiu_consell'
+  | 'arxiu';
 
 export const LABELS_JUD = makeDict<JudKeys>({
   ca: {
@@ -74,10 +76,12 @@ export const LABELS_JUD = makeDict<JudKeys>({
     s5_title: '5) Altres dades:',
     observations: 'Observacions:',
     years: 'anys',
-    s6_title: 'Dades tècniques de la digitalització:',
-    persona_digitalitzadcor: 'Digitalitzador/a del consell de guerra:',
+    s6_title: 'Dades tècniques de la digitalització del procediment judicial sumaríssim:',
+    persona_digitalitzadcor: 'Responsable de la digitalitzador/a',
     persona_data: 'Data de la digitalització:',
     persona_introductor: 'Investigador/a responsable de la introducció de dades:',
+    arxiu_consell: 'Arxiu del Tribunal Militar Territorial Tercer de Barcelona',
+    arxiu: 'Arxiu:',
   },
   es: {
     s1_title: '1) Datos sobre la detención',
@@ -114,10 +118,12 @@ export const LABELS_JUD = makeDict<JudKeys>({
     s5_title: '5) Otros datos:',
     observations: 'Observaciones:',
     years: 'años',
-    s6_title: 'Datos técnicos de la digitalización:',
-    persona_digitalitzadcor: 'Digitalizador/a del consejo de guerra:',
+    s6_title: 'Datos técnicos de la digitalización del procedimiento judicial sumarísimo:',
+    persona_digitalitzadcor: 'Responsable de la digitalización:',
     persona_data: 'Fecha de digitalización:',
     persona_introductor: 'Investigador/a responsable de la introducción de datos:',
+    arxiu_consell: 'Archivo del Tribunal Militar Territorial Tercero de Barcelona',
+    arxiu: 'Archivo:',
   },
   en: {
     s1_title: '1) Arrest data',
@@ -153,10 +159,12 @@ export const LABELS_JUD = makeDict<JudKeys>({
     s5_title: '5) Other data:',
     observations: 'Observations:',
     years: 'years',
-    s6_title: 'Technical digitisation data:',
-    persona_digitalitzadcor: 'Digitisation operator of the court-martial:',
+    s6_title: 'Technical data on the digitisation of the summary judicial proceedings:',
+    persona_digitalitzadcor: 'Digitisation operator:',
     persona_data: 'Digitisation date:',
     persona_introductor: 'Researcher responsible for data entry:',
+    arxiu_consell: 'Archive of Tribunal Militar Territorial Tercero de Barcelona',
+    arxiu: 'Archive:',
   },
   fr: {
     s1_title: '1) Données sur l’arrestation',
@@ -192,10 +200,12 @@ export const LABELS_JUD = makeDict<JudKeys>({
     s5_title: '5) Autres données :',
     observations: 'Observations :',
     years: 'ans',
-    s6_title: 'Données techniques de la numérisation :',
-    persona_digitalitzadcor: 'Responsable de la numérisation du conseil de guerre :',
+    s6_title: 'Données techniques de la numérisation de la procédure judiciaire sommaire :',
+    persona_digitalitzadcor: 'Responsable de la numérisation :',
     persona_data: 'Date de la numérisation :',
-    persona_introductor: 'Chercheur responsable de la saisie des données :',
+    persona_introductor: 'Chercheur/euse responsable de la saisie des données :',
+    arxiu_consell: 'Archives du Troisième Tribunal militaire territorial de Barcelone',
+    arxiu: 'Archive :',
   },
   it: {
     s1_title: '1) Dati sull’arresto',
@@ -231,10 +241,12 @@ export const LABELS_JUD = makeDict<JudKeys>({
     s5_title: '5) Altri dati:',
     observations: 'Osservazioni:',
     years: 'anni',
-    s6_title: 'Dati tecnici della digitalizzazione:',
-    persona_digitalitzadcor: 'Responsabile della digitalizzazione del consiglio di guerra:',
+    s6_title: 'Dati tecnici della digitalizzazione del procedimento giudiziario sommario:',
+    persona_digitalitzadcor: 'Responsabile della digitalizzazione:',
     persona_data: 'Data della digitalizzazione:',
-    persona_introductor: 'Ricercatore responsabile dell’inserimento dei dati:',
+    persona_introductor: 'Ricercatore/trice responsabile dell’inserimento dei dati:',
+    arxiu_consell: 'Archivio del Terzo Tribunale Militare Territoriale di Barcellona:',
+    arxiu: 'Archivio:',
   },
   pt: {
     s1_title: '1) Dados sobre a detenção',
@@ -270,9 +282,11 @@ export const LABELS_JUD = makeDict<JudKeys>({
     s5_title: '5) Outros dados:',
     observations: 'Observações:',
     years: 'anos',
-    s6_title: 'Dados técnicos da digitalização:',
-    persona_digitalitzadcor: 'Responsável pela digitalização do conselho de guerra:',
+    s6_title: 'Dados técnicos da digitalização do processo judicial sumaríssimo:',
+    persona_digitalitzadcor: 'Responsável pela digitalização:',
     persona_data: 'Data da digitalização:',
-    persona_introductor: 'Investigador responsável pela introdução dos dados:',
+    persona_introductor: 'Investigador/a responsável pela introdução dos dados:',
+    arxiu_consell: 'Arquivo do Terceiro Tribunal Militar Territorial de Barcelona:',
+    arxiu: 'Arquivo',
   },
 });

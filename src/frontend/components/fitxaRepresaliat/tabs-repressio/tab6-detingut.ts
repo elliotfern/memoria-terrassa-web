@@ -148,26 +148,30 @@ function renderFitxaProcessat(dada: DetingutProcesat, lang: string): string {
       </div>
 
       <div style="margin-top: 45px; background-color: #c2af96; color: black; padding: 20px; border-radius: 5px;">
-          <h5 style="color: black; font-weight: bold;">
+          <h5 style="color: black; font-weight: bold; margin-bottom: 10px;">
               ${t(LABELS_JUD, 's6_title', l)}
           </h5>
 
-          <p>
-              ${t(LABELS_JUD, 'persona_digitalitzadcor', l)}
-              <strong>${persona_digitalitzador}</strong>
-          </p>
+          <div style="margin-bottom: 4px;">
+              <strong>${t(LABELS_JUD, 'persona_digitalitzadcor', l)}</strong>
+              ${persona_digitalitzador}
+          </div>
 
-          <p>
-              ${t(LABELS_JUD, 'persona_data', l)}
-              <strong>${persona_data_digitalitzacio}</strong>
-          </p>
+          <div style="margin-bottom: 4px;">
+              <strong>${t(LABELS_JUD, 'persona_data', l)}</strong>
+              ${persona_data_digitalitzacio}
+          </div>
 
-          <p style="margin-bottom: 0;">
-              ${t(LABELS_JUD, 'persona_introductor', l)}
-              <strong>${persona_introductor}</strong>
-          </p>
+          <div style="margin-bottom: 4px;">
+              <strong>${t(LABELS_JUD, 'persona_introductor', l)}</strong>
+              ${persona_introductor}
+          </div>
+
+          <div>
+              <strong>${t(LABELS_JUD, 'arxiu', l)}</strong>
+              ${t(LABELS_JUD, 'arxiu_consell', l)}
+          </div>
       </div>
-
     </section>
   `;
 }
