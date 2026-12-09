@@ -130,19 +130,26 @@ function formatData(data: string | null, lang: string): string {
 
 function renderInfo(jutge: JutgeInstructor): string {
   const nom = `${jutge.nom} ${jutge.cognoms}`.trim();
+
   const carrec = jutge.carrec ? `<p class="mb-3">${escapeHtml(jutge.carrec)}</p>` : '';
 
   const biografia = jutge.biografia?.trim()
     ? `
             <div class="biografia-jutge mb-4">
-                ${escapeHtml(jutge.biografia).replace(/\r?\n/g, '<br>')}
+                ${sanititzarBiografia(jutge.biografia)}
             </div>
         `
     : '';
 
   return `
         <div class="mb-4">
+            <span class="badge mb-3"
+                  style="background-color: #133b7c;">
+                Jutge instructor
+            </span>
+
             <h2 class="mb-2">${escapeHtml(nom)}</h2>
+
             ${carrec}
             ${biografia}
         </div>
@@ -241,4 +248,28 @@ export async function jutgeInstructor(slug: string, lang: string): Promise<void>
 
     info.textContent = labels.error;
   }
+}
+
+function sanititzarBiografia(html: string): string {
+  const documentHtml = new DOMParser().parseFromString(html, 'text/html');
+
+  documentHtml
+    .querySelectorAll('script, style, iframe, object, embed, form')
+    .forEach((element) => element.remove());
+
+  documentHtml.body.querySelectorAll('*').forEach((element) => {
+    [...element.attributes].forEach((attribute) => {
+      const nom = attribute.name.toLowerCase();
+      const valor = attribute.value.trim().toLowerCase();
+
+      if (
+        nom.startsWith('on') ||
+        ((nom === 'href' || nom === 'src') && /^(javascript|vbscript|data):/.test(valor))
+      ) {
+        element.removeAttribute(attribute.name);
+      }
+    });
+  });
+
+  return documentHtml.body.innerHTML;
 }

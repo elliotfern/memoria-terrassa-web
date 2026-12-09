@@ -2,6 +2,15 @@
 $id = $routeParams[0];
 ?>
 
+<!-- Hero -->
+<div class="container-fluid background-image-cap">
+    <div class="container px-4">
+        <span class="negreta gran italic-text cap">
+           Victimaris<br> Escribes, juristes i la cúria</span>
+        </span>
+    </div>
+</div>
+
 <div class="container fitxaRepresaliat">
 
         <div id="info"> </div>
