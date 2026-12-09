@@ -10,20 +10,24 @@ $id = $routeParams[0];
 
         <div id="taulaVictimari">
         </div>
-
 </div>
 
 
 <style>
+    .row {
+        margin-top: 0px !important;
+        margin-right: 0px !important;
+        margin-left: 0px !important;
+    }
+
     .fitxaRepresaliat {
         margin-top: 50px;
         margin-bottom: 50px;
-        background-color: #5c542f!important;
+        background-color: #F1EEE0;
         border: none;
-        padding-right: 0px !important;
-        padding-left: 0px !important;
-        border-top-left-radius: 30px;
+        padding: 30px !important;
     }
+
     /* Para móvil */
     @media (max-width: 767.98px) {
 

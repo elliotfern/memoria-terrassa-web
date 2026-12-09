@@ -128,23 +128,25 @@ function formatData(data: string | null, lang: string): string {
   }).format(date);
 }
 
-function renderInfo(jutge: JutgeInstructor, labels: Etiquetes): string {
-  const nomComplet = `${jutge.nom} ${jutge.cognoms}`.trim();
+function renderInfo(jutge: JutgeInstructor): string {
+  const nom = `${jutge.nom} ${jutge.cognoms}`.trim();
+  const carrec = jutge.carrec ? `<p class="mb-3">${escapeHtml(jutge.carrec)}</p>` : '';
 
-  const carrec = jutge.carrec?.trim() ? escapeHtml(jutge.carrec) : '-';
+  const biografia = jutge.biografia?.trim()
+    ? `
+            <div class="biografia-jutge mb-4">
+                ${escapeHtml(jutge.biografia).replace(/\r?\n/g, '<br>')}
+            </div>
+        `
+    : '';
 
   return `
-    <div class="mb-4">
-      <h2 class="blau1 mb-3">
-        ${escapeHtml(nomComplet)}
-      </h2>
-
-      <p class="mb-2">
-        <span class="negreta">${labels.titol}:</span>
-        <span>${carrec}</span>
-      </p>
-    </div>
-  `;
+        <div class="mb-4">
+            <h2 class="mb-2">${escapeHtml(nom)}</h2>
+            ${carrec}
+            ${biografia}
+        </div>
+    `;
 }
 
 function renderTaula(processos: ProcesJudicial[], labels: Etiquetes, lang: string): string {
@@ -227,7 +229,7 @@ export async function jutgeInstructor(slug: string, lang: string): Promise<void>
 
     const { jutge, processos } = response.data;
 
-    info.innerHTML = renderInfo(jutge, labels);
+    info.innerHTML = renderInfo(jutge);
 
     taulaVictimari.innerHTML = renderTaula(
       Array.isArray(processos) ? processos : [],
