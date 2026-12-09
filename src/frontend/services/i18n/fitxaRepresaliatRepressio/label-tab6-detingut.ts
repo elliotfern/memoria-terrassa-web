@@ -77,7 +77,7 @@ export const LABELS_JUD = makeDict<JudKeys>({
     observations: 'Observacions:',
     years: 'anys',
     s6_title: 'Dades tècniques de la digitalització del procediment judicial sumaríssim:',
-    persona_digitalitzadcor: 'Responsable de la digitalitzador/a',
+    persona_digitalitzadcor: 'Responsable de la digitalitzador/a:',
     persona_data: 'Data de la digitalització:',
     persona_introductor: 'Investigador/a responsable de la introducció de dades:',
     arxiu_consell: 'Arxiu del Tribunal Militar Territorial Tercer de Barcelona',

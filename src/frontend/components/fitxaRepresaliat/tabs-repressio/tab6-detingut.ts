@@ -147,29 +147,29 @@ function renderFitxaProcessat(dada: DetingutProcesat, lang: string): string {
         <p><span class="marro2">${t(LABELS_JUD, 'observations', l)}</span> <span class="blau1">${observacions}</span></p>
       </div>
 
-      <div style="margin-top: 45px; background-color: #c2af96; color: black; padding: 20px; border-radius: 5px;">
-          <h5 style="color: black; font-weight: bold; margin-bottom: 10px;">
+        <div style="margin-top: 45px; background-color: #c2af96; color: black; padding: 20px; border-radius: 5px;">
+          <h5 style="color: black; font-weight: 600; margin-bottom: 12px;">
               ${t(LABELS_JUD, 's6_title', l)}
           </h5>
 
           <div style="margin-bottom: 4px;">
-              <strong>${t(LABELS_JUD, 'persona_digitalitzadcor', l)}</strong>
-              ${persona_digitalitzador}
+              <span style="color: #514333; font-weight: 500;">${t(LABELS_JUD, 'persona_digitalitzadcor', l)}:</span>
+              <span>${persona_digitalitzador}</span>
           </div>
 
           <div style="margin-bottom: 4px;">
-              <strong>${t(LABELS_JUD, 'persona_data', l)}</strong>
-              ${persona_data_digitalitzacio}
+              <span style="color: #514333; font-weight: 500;">${t(LABELS_JUD, 'persona_data', l)}</span>
+              <span>${persona_data_digitalitzacio}</span>
           </div>
 
           <div style="margin-bottom: 4px;">
-              <strong>${t(LABELS_JUD, 'persona_introductor', l)}</strong>
-              ${persona_introductor}
+              <span style="color: #514333; font-weight: 500;">${t(LABELS_JUD, 'persona_introductor', l)}</span>
+              <span>${persona_introductor}</span>
           </div>
 
           <div>
-              <strong>${t(LABELS_JUD, 'arxiu', l)}</strong>
-              ${t(LABELS_JUD, 'arxiu_consell', l)}
+              <span style="color: #514333; font-weight: 500;">${t(LABELS_JUD, 'arxiu', l)}</span>
+              <span>${t(LABELS_JUD, 'arxiu_consell', l)}</span>
           </div>
       </div>
     </section>
