@@ -438,6 +438,7 @@ if (isset($_GET['type']) && $_GET['type'] == 'llistatComplertWeb') {
             dp.img AS imatgePerfil,
             bio.biografiaCa,
             bio.biografiaEs,
+            bio.autor AS autor_biografia,
             dp.visibilitat,
             dp.slug,
             dp.observacions_internes,
@@ -706,6 +707,8 @@ if (isset($_GET['type']) && $_GET['type'] == 'llistatComplertWeb') {
             dp.img AS imatgePerfil,
             bio.biografiaCa,
             bio.biografiaEs,
+            bio.autor AS autor_biografia,
+            u5.nom AS autor_biografia_nom
             dp.slug,
             dp.lat,
             dp.lng,
@@ -749,6 +752,7 @@ if (isset($_GET['type']) && $_GET['type'] == 'llistatComplertWeb') {
             LEFT JOIN auth_users AS u2 ON dp.autor2 = u2.id
             LEFT JOIN auth_users AS u3 ON dp.autor3 = u3.id
             LEFT JOIN auth_users AS u4 ON dp.colab1 = u4.id
+            LEFT JOIN auth_users AS u5 ON bio.autor = u5.id
             LEFT JOIN aux_imatges AS img ON dp.img = img.id
             LEFT JOIN db_biografies AS bio ON dp.id = bio.idRepresaliat
             LEFT JOIN aux_empreses AS em ON dp.empresa = em.id

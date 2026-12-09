@@ -2,13 +2,14 @@
 import { t } from '../../../services/i18n/i18n';
 import { LABELS_TAB5 } from '../../../services/i18n/fitxaRepresaliat/labels-tab5';
 import type { Fitxa } from '../../../types/types';
+import { valorTextDesconegut } from '../../../services/formatDates/valorTextDesconegut';
 
 export function renderTab5(fitxa: Fitxa, label: string, lang: string): void {
   const divInfo = document.getElementById('fitxa');
 
   if (!divInfo) return;
-
-  const autor = `<span class='blau1 normal'><strong>${t(LABELS_TAB5, 'autor', lang)}</strong> ${fitxa.autor_biografia}</span>`;
+  const nomAutor = valorTextDesconegut(fitxa.autor_biografia_nom, 2);
+  const autor = `<span class='blau1 normal'><strong>${t(LABELS_TAB5, 'autor', lang)}</strong> ${nomAutor}</span>`;
   let bioHtml = '';
 
   if (lang === 'ca') {
