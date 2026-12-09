@@ -649,6 +649,128 @@ if ($slug === 'fitxaRepressio') {
             500
         );
     }
+
+    // GET > Jutges instructor : slug
+    // URL: https://memoriaterrassa.cat/api/processats/get/jutgeInstructorSlug?slug=jose-garcia-aranda
+} else if ($slug === "jutgeInstructorSlug") {
+    $slugJutge = trim($_GET['slug'] ?? '');
+
+    if ($slugJutge === '') {
+        Response::error(
+            MissatgesAPI::error('not_found'),
+            [],
+            404
+        );
+        return;
+    }
+
+    $db = new Database();
+
+    try {
+
+        // =====================================================
+        // 1. DADES PERSONALS DEL JUTGE INSTRUCTOR
+        // =====================================================
+
+        $queryJutge = "
+            SELECT
+                j.id,
+                j.cognoms,
+                j.nom,
+                j.carrec,
+                j.biografia,
+                j.slug
+            FROM aux_jutges_instructors AS j
+            WHERE j.slug = :slug
+            LIMIT 1
+        ";
+
+        $paramsJutge = [
+            ':slug' => $slugJutge
+        ];
+
+        $jutge = $db->getData(
+            $queryJutge,
+            $paramsJutge,
+            true
+        );
+
+        if (empty($jutge)) {
+            Response::error(
+                MissatgesAPI::error('not_found'),
+                [],
+                404
+            );
+            return;
+        }
+
+        // =====================================================
+        // 2. PROCESSOS JUDICIALS DEL JUTGE INSTRUCTOR
+        // =====================================================
+
+        $queryProcessos = "
+            SELECT DISTINCT
+
+                p.num_causa,
+                dp.slug,
+
+                CONCAT_WS(
+                    ' ',
+                    NULLIF(TRIM(dp.nom), ''),
+                    NULLIF(TRIM(dp.cognom1), ''),
+                    NULLIF(TRIM(dp.cognom2), '')
+                ) AS processat,
+
+                p.consell_guerra_data
+
+            FROM db_processats_jutges_instructors AS jpi
+
+            INNER JOIN db_processats AS p
+                ON p.id = jpi.processat_id
+
+            INNER JOIN db_dades_personals AS dp
+                ON dp.id = p.idPersona
+
+            WHERE jpi.jutge_id = :jutge_id
+
+            ORDER BY
+                p.consell_guerra_data ASC,
+                p.num_causa ASC
+        ";
+
+        $paramsProcessos = [
+            ':jutge_id' => $jutge['id']
+        ];
+
+        $processos = $db->getData(
+            $queryProcessos,
+            $paramsProcessos,
+            false
+        );
+
+        // =====================================================
+        // 3. CONSTRUIR RESPOSTA
+        // =====================================================
+
+        $result = [
+            'jutge' => $jutge,
+            'processos' => $processos ?? []
+        ];
+
+        Response::success(
+            MissatgesAPI::success('get'),
+            $result,
+            200
+        );
+    } catch (PDOException $e) {
+
+        Response::error(
+            MissatgesAPI::error('errorBD'),
+            [$e->getMessage()],
+            500
+        );
+    }
+
     // GET > Secretaris instructors
     // URL
 } else if ($slug === "secretarisInstructors") {

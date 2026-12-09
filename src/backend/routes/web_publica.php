@@ -49,6 +49,9 @@ $base_routes = [
     '/fitxa/{id}' => './web-publica/base-dades/fitxa-represaliat.php',
     '/cerca-represaliat' => './web-publica/base-dades/cerca-represaliat.php',
 
+    // Victimaris
+    '/victimaris/jutge/{id}' => './web-publica/victimaris/fitxa-jutge.php',
+
     // 2. Estudis
     '/documents-estudis' => './web-publica/estudis/estudis.php',
 
@@ -157,6 +160,16 @@ $routes = [
         'header_footer' => false,
         'header_menu_footer' => true
     ],
+
+
+    // Victimaris
+    '/victimaris/jutge/{id}' =>  [
+        'view' => './web-publica/victimaris/fitxa-jutge.php',
+        'needs_session' => false,
+        'header_footer' => false,
+        'header_menu_footer' => true
+    ],
+
 
     '/base-dades/cerca-represaliat' =>  [
         'view' => './web-publica/base-dades/cerca-represaliat.php',

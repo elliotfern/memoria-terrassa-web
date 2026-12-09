@@ -16,6 +16,7 @@ import { espaiVirtualWebPublica } from './pages/webPublica/espaiVirtual/espaiVir
 import { initPublicEstudisList } from './pages/webPublica/estudis/estudis';
 import { initCronologia } from './pages/webPublica/cronologia/cronologia';
 import { initTransparencia } from './pages/webPublica/transparenciaEconomica/transparencia';
+import { victimaris } from './pages/webPublica/baseDades/victimaris/victimaris';
 
 nameUser();
 
@@ -38,6 +39,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const slug = pageType[1];
     const lang = 'ca';
     fitxaRepresaliat(slug, lang);
+  } else if (pageType[0] === 'victimaris') {
+    const lang = 'ca';
+    victimaris(lang);
   } else if (pageType[0] === 'inici') {
     const lang = 'ca';
     homePage(lang);
