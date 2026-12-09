@@ -8,13 +8,13 @@ export const LABELS_TAB5 = makeDict<Tab5Keys>({
     bioWarnCaMissingEsAvailable:
       'La biografia en català no està disponible, però hi ha disponible la versió en castellà.',
     bioUnavailable: 'La biografia no està disponible.',
-    autor: 'Biografia realitzada per:',
+    autor: 'Biografia elaborada per:',
   },
   es: {
     bioWarnCaMissingEsAvailable:
       'La biografía en catalán no está disponible, pero está disponible la versión en castellano.',
     bioUnavailable: 'La biografía no está disponible.',
-    autor: 'Biografia realizado por:',
+    autor: 'Biografia elaborada por:',
   },
   en: {
     bioWarnCaMissingEsAvailable:
