@@ -60,7 +60,7 @@
     "choices.js": "^11.2.3",
     "dayjs": "^1.11.21",
     "leaflet": "^1.9.4",
-    "leaflet.markercluster": "^1.5.3",
+    "leaflet.markercluster": "^2.0.0",
     "process": "^0.11.10",
     "trix": "^2.1.19"
   },
