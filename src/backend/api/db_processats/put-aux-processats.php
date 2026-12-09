@@ -85,7 +85,7 @@ if ($slug === 'jutgesInstructors') {
                     nom = :nom,
                     cognoms = :cognoms,
                     carrec = :carrec,
-                    biofrafia = :biografia
+                    biografia = :biografia
                 WHERE id = :id";
 
         $stmt = $conn->prepare($sql);
