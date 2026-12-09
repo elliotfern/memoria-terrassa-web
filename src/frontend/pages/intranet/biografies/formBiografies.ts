@@ -193,6 +193,7 @@ export async function formBiografies(isUpdate: boolean, id?: number) {
       `;
 
       renderFormInputs(fitxa);
+      await auxiliarSelect(fitxa?.autor, 'usuaris', 'autor', 'nom');
 
       // Setea el id del represaliat en el hidden correspondiente
       const hiddenIdRep = document.getElementById('idRepresaliat') as HTMLInputElement | null;
