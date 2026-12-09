@@ -617,7 +617,7 @@ if ($slug === 'fitxaRepressio') {
     $db = new Database();
 
     $query = "SELECT 
-    j.id, j.cognoms, j.nom, j.carrec
+    j.id, j.cognoms, j.nom, j.carrec, j.biografia
     FROM aux_jutges_instructors AS j
     WHERE j.id = :id
     LIMIT 1";

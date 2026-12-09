@@ -34,6 +34,19 @@
                         <input type="text" class="form-control" id="carrec" name="carrec" value="">
                     </div>
 
+                    <?php if (isUserAdmin()) : ?>
+                        <!-- Crear el editor de texto -->
+                        <div class="col-md-12">
+                            <label for="biografia" class="form-label negreta">Biografia (català):</label>
+                            <!-- Campo oculto que almacena el valor de Trix -->
+                            <input id="biografia" type="hidden" name="biografia" value="">
+
+                            <!-- Editor Trix -->
+                            <trix-editor input="biografia"></trix-editor>
+                        </div>
+
+                    <?php endif; ?>
+
                     <!-- Botonera -->
                     <div class="row pt-3">
                         <div class="col">
