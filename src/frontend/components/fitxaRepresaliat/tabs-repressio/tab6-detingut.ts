@@ -153,7 +153,7 @@ function renderFitxaProcessat(dada: DetingutProcesat, lang: string): string {
           </h5>
 
           <div style="margin-bottom: 4px;">
-              <span style="color: #514333; font-weight: 500;">${t(LABELS_JUD, 'persona_digitalitzadcor', l)}:</span>
+              <span style="color: #514333; font-weight: 500;">${t(LABELS_JUD, 'persona_digitalitzadcor', l)}</span>
               <span>${persona_digitalitzador}</span>
           </div>
 

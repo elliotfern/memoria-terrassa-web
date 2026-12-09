@@ -81,7 +81,7 @@ export const LABELS_JUD = makeDict<JudKeys>({
     persona_data: 'Data de la digitalització:',
     persona_introductor: 'Investigador/a responsable de la introducció de dades:',
     arxiu_consell: 'Arxiu del Tribunal Militar Territorial Tercer de Barcelona',
-    arxiu: 'Arxiu:',
+    arxiu: 'Arxiu dipositori de la documentació:',
   },
   es: {
     s1_title: '1) Datos sobre la detención',
