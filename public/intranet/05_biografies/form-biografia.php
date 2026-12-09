@@ -15,6 +15,12 @@
                 <input type="hidden" name="idRepresaliat" id="idRepresaliat" value="">
                 <input type="hidden" name="id" id="id" value="">
 
+                  <div class="col-md-2 mb-4">
+                    <label for="tipus_via" class="form-label negreta">Autor de la biografia:</label>
+                    <select class="form-select" id="autor" value="" name="autor">
+                    </select>
+                    </div>
+
                 <!-- Crear el editor de texto -->
                 <div class="col-md-12">
                     <label for="tema" class="form-label negreta">Biografia (català):</label>

@@ -95,6 +95,7 @@ function plainTextFromHtml(?string $html): string
 $rawCa = $data['biografiaCa'] ?? null;
 $rawEs = $data['biografiaEs'] ?? null;
 $rawEn = $data['biografiaEn'] ?? null;
+$autor = $data['autor'] ?? null;
 
 $errors = [];
 
@@ -144,7 +145,8 @@ try {
         biografiaCa = :biografiaCa,
         biografiaEs = :biografiaEs,
         biografiaEn = :biografiaEn,
-        idRepresaliat = :idRepresaliat
+        idRepresaliat = :idRepresaliat,
+        autor = :autor
         WHERE id = :id";
 
     // Preparar la consulta
@@ -155,6 +157,7 @@ try {
     $stmt->bindParam(':biografiaEs', $biografiaEs, PDO::PARAM_STR);
     $stmt->bindParam(':biografiaEn', $biografiaEn, PDO::PARAM_STR);
     $stmt->bindParam(':idRepresaliat', $idRepresaliat, PDO::PARAM_INT);
+    $stmt->bindValue(':autor', $autor, $autor === null ? PDO::PARAM_NULL : PDO::PARAM_INT);
     $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
     // Ejecutar la consulta

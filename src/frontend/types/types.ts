@@ -81,6 +81,7 @@ export interface Fitxa {
   biografiaFr: string;
   biografiaIt: string;
   biografiaPt: string;
+  autor_biografia: string;
   categoria: string;
   ciutat_naixement_id: number;
   ciutat_defuncio_id: number;

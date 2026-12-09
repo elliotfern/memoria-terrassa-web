@@ -113,6 +113,8 @@ $biografiaCa = $hasCa ? sanitizeTrixHtml($rawCa) : null;
 $biografiaEs = $hasEs ? sanitizeTrixHtml($rawEs) : null;
 $biografiaEn = plainTextFromHtml($rawEn) !== '' ? sanitizeTrixHtml($rawEn) : null;
 
+$autor = $data['autor'];
+
 // —— Duplicado: ya hay biografia para ese represaliat ——
 $check = $conn->prepare("SELECT id FROM db_biografies WHERE idRepresaliat = :id LIMIT 1");
 $check->execute([':id' => $idRepresaliat]);
@@ -132,8 +134,8 @@ try {
     // Insert
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    $sql = "INSERT INTO db_biografies (biografiaCa, biografiaEs, biografiaEn, idRepresaliat)
-            VALUES (:biografiaCa, :biografiaEs, :biografiaEn, :idRepresaliat)";
+    $sql = "INSERT INTO db_biografies (biografiaCa, biografiaEs, biografiaEn, idRepresaliat, autor)
+            VALUES (:biografiaCa, :biografiaEs, :biografiaEn, :idRepresaliat, :autor)";
     $stmt = $conn->prepare($sql);
 
     // Usa PARAM_NULL si el valor es null; PARAM_STR si hay texto
@@ -141,6 +143,7 @@ try {
     $stmt->bindValue(':biografiaEs', $biografiaEs, $biografiaEs === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
     $stmt->bindValue(':biografiaEn', $biografiaEn, $biografiaEn === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
     $stmt->bindValue(':idRepresaliat', $idRepresaliat, PDO::PARAM_INT);
+    $stmt->bindValue(':autor', $autor, $autor === null ? PDO::PARAM_NULL : PDO::PARAM_INT);
 
     $stmt->execute();
     $id = (int)$conn->lastInsertId();

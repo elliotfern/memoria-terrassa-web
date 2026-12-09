@@ -36,8 +36,9 @@ if ($slug === "fitxaBiografia") {
     $id = $_GET['id'] ?? null;
 
     $query = "SELECT 
-            b.id, b.idRepresaliat, b.biografiaCa, b.biografiaEs, b.biografiaEn, b.biografiaIt, b.biografiaPt, b.biografiaFr
+            b.id, b.idRepresaliat, b.biografiaCa, b.biografiaEs, b.biografiaEn, b.biografiaIt, b.biografiaPt, b.biografiaFr, b.autor, u.nom AS autor_biografia
             FROM db_biografies AS b
+            LEFT JOIN auth_users AS u ON b.autor = u.id
             WHERE b.idRepresaliat = :idRepresaliat";
 
     $result = getData2($query, ['idRepresaliat' => $id], false);
@@ -60,9 +61,12 @@ if ($slug === "fitxaBiografia") {
     b.biografiaCa,
     b.biografiaEs,
     b.biografiaEn,
-    b.id
+    b.id,
+    b.autor,
+    u.nom AS autor_biografia
     FROM db_dades_personals AS d
     LEFT JOIN db_biografies AS b ON d.id = b.idRepresaliat
+    LEFT JOIN auth_users AS u ON b.autor = u.id
     WHERE b.idRepresaliat = :idRepresaliat";
 
     try {

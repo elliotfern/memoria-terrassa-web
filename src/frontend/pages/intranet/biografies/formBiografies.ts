@@ -4,6 +4,7 @@ import { fetchDataGet } from '../../../services/fetchData/fetchDataGet';
 import { renderFormInputs } from '../../../services/fetchData/renderInputsForm';
 import 'trix'; // carga Trix (extiende el DOM con <trix-editor>)
 import { ENV } from '../../../config/env';
+import { auxiliarSelect } from '../../../services/fetchData/auxiliarSelect';
 
 interface Fitxa {
   [key: string]: unknown;
@@ -28,6 +29,8 @@ interface Fitxa {
   biografiaEs?: string;
   biografia_ca?: string;
   biografia_es?: string;
+
+  autor: number;
 
   idRepresaliat?: number; // si tu API lo devuelve
 }
@@ -120,6 +123,8 @@ export async function formBiografies(isUpdate: boolean, id?: number) {
 
     // Pinta cualquier otro campo con tu helper
     renderFormInputs(data);
+
+    await auxiliarSelect(data?.autor, 'usuaris', 'autor', 'nom');
 
     // Rellena IDs ocultos si procede
     const hiddenId = document.getElementById('id') as HTMLInputElement | null;

@@ -8,6 +8,7 @@ export function renderTab5(fitxa: Fitxa, label: string, lang: string): void {
 
   if (!divInfo) return;
 
+  const autor = `<span class='blau1 normal'><strong>${t(LABELS_TAB5, 'autor', lang)}</strong> ${fitxa.autor_biografia}</span>`;
   let bioHtml = '';
 
   if (lang === 'ca') {
@@ -74,8 +75,12 @@ export function renderTab5(fitxa: Fitxa, label: string, lang: string): void {
 
   divInfo.innerHTML = `
     <h3 class="titolSeccio">${label}</h3>
-    <div style="margin-top:30px;margin-bottom:30px">
+    <div style="margin-top:30px;margin-bottom:10px">
         ${bioHtml}
+    </div>
+
+    <div style="margin-top:10px;margin-bottom:30px">
+        ${autor}
     </div>
       `;
 }
