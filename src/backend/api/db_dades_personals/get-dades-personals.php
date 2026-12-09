@@ -708,7 +708,7 @@ if (isset($_GET['type']) && $_GET['type'] == 'llistatComplertWeb') {
             bio.biografiaCa,
             bio.biografiaEs,
             bio.autor AS autor_biografia,
-            u5.nom AS autor_biografia_nom
+            u5.nom AS autor_biografia_nom,
             dp.slug,
             dp.lat,
             dp.lng,
