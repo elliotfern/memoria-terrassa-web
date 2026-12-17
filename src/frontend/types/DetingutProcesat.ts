@@ -63,4 +63,7 @@ export interface DetingutProcesat {
   persona_data_digitalitzacio: string;
   persona_digitalitzador: string;
   persona_introductor: string;
+
+  resum?: string | null;
+  pdf_url?: string | null;
 }

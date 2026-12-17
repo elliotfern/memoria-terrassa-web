@@ -39,7 +39,9 @@ type JudKeys =
   | 'persona_data'
   | 'persona_introductor'
   | 'arxiu_consell'
-  | 'arxiu';
+  | 'arxiu'
+  | 's7_title'
+  | 'downloadPdf';
 
 export const LABELS_JUD = makeDict<JudKeys>({
   ca: {
@@ -82,6 +84,8 @@ export const LABELS_JUD = makeDict<JudKeys>({
     persona_introductor: 'Investigador/a responsable de la introducció de dades:',
     arxiu_consell: 'Arxiu del Tribunal Militar Territorial Tercer de Barcelona',
     arxiu: 'Arxiu dipositari de la documentació:',
+    s7_title: '6) Resum del procediment judicial militar:',
+    downloadPdf: 'Descarregar la transcripció literal del procés judicial (PDF)',
   },
   es: {
     s1_title: '1) Datos sobre la detención',
@@ -124,6 +128,8 @@ export const LABELS_JUD = makeDict<JudKeys>({
     persona_introductor: 'Investigador/a responsable de la introducción de datos:',
     arxiu_consell: 'Archivo del Tribunal Militar Territorial Tercero de Barcelona',
     arxiu: 'Archivo depositario de la documentación:',
+    s7_title: '6) Resumen del procedimiento judicial militar:',
+    downloadPdf: 'Descargar la transcripción literal del proceso judicial (PDF)',
   },
   en: {
     s1_title: '1) Arrest data',
@@ -165,6 +171,8 @@ export const LABELS_JUD = makeDict<JudKeys>({
     persona_introductor: 'Researcher responsible for data entry:',
     arxiu_consell: 'Archive of Tribunal Militar Territorial Tercero de Barcelona',
     arxiu: 'Archive:',
+    s7_title: '6) Summary of the military judicial proceedings:',
+    downloadPdf: 'Download the verbatim transcript of the judicial proceedings (PDF)',
   },
   fr: {
     s1_title: '1) Données sur l’arrestation',
@@ -206,6 +214,8 @@ export const LABELS_JUD = makeDict<JudKeys>({
     persona_introductor: 'Chercheur/euse responsable de la saisie des données :',
     arxiu_consell: 'Archives du Troisième Tribunal militaire territorial de Barcelone',
     arxiu: 'Archive :',
+    s7_title: '6) Résumé de la procédure judiciaire militaire :',
+    downloadPdf: 'Télécharger la transcription intégrale de la procédure judiciaire (PDF)',
   },
   it: {
     s1_title: '1) Dati sull’arresto',
@@ -247,6 +257,8 @@ export const LABELS_JUD = makeDict<JudKeys>({
     persona_introductor: 'Ricercatore/trice responsabile dell’inserimento dei dati:',
     arxiu_consell: 'Archivio del Terzo Tribunale Militare Territoriale di Barcellona:',
     arxiu: 'Archivio:',
+    s7_title: '6) Riassunto del procedimento giudiziario militare:',
+    downloadPdf: 'Scaricare la trascrizione integrale del procedimento giudiziario (PDF)',
   },
   pt: {
     s1_title: '1) Dados sobre a detenção',
@@ -288,5 +300,7 @@ export const LABELS_JUD = makeDict<JudKeys>({
     persona_introductor: 'Investigador/a responsável pela introdução dos dados:',
     arxiu_consell: 'Arquivo do Terceiro Tribunal Militar Territorial de Barcelona:',
     arxiu: 'Arquivo',
+    s7_title: '6) Resumo do processo judicial militar:',
+    downloadPdf: 'Descarregar a transcrição integral do processo judicial (PDF)',
   },
 });

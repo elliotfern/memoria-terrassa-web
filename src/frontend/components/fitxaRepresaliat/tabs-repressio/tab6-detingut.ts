@@ -31,6 +31,8 @@ const RUTES_PERSONES: Partial<
       : null,
 };
 
+const PDF_BASE_URL = 'https://media.memoriaterrassa.cat/assets_represaliats/img/';
+
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (char) => {
     const entities: Record<string, string> = {
@@ -45,6 +47,111 @@ function escapeHtml(value: string): string {
   });
 }
 
+/**
+ * Sanititza el contingut HTML del resum.
+ * Conserva les etiquetes de format permeses i elimina
+ * atributs, scripts i continguts potencialment perillosos.
+ */
+function sanitizeHtml(html: string): string {
+  if (typeof DOMParser === 'undefined') {
+    return escapeHtml(html);
+  }
+
+  const allowedTags = new Set([
+    'p',
+    'br',
+    'strong',
+    'b',
+    'em',
+    'i',
+    'u',
+    'ul',
+    'ol',
+    'li',
+    'a',
+    'span',
+    'div',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'blockquote',
+    'sup',
+    'sub',
+  ]);
+
+  const forbiddenTags = new Set([
+    'script',
+    'style',
+    'iframe',
+    'object',
+    'embed',
+    'svg',
+    'math',
+    'template',
+    'noscript',
+  ]);
+
+  const document = new DOMParser().parseFromString(html, 'text/html');
+
+  function sanitizeNode(node: Node): string {
+    // Text
+    if (node.nodeType === 3) {
+      return escapeHtml(node.textContent ?? '');
+    }
+
+    // Ignorar nodes que no siguin elements
+    if (node.nodeType !== 1) {
+      return '';
+    }
+
+    const element = node as Element;
+    const tag = element.tagName.toLowerCase();
+
+    // Eliminar completament les etiquetes perilloses
+    if (forbiddenTags.has(tag)) {
+      return '';
+    }
+
+    const children = Array.from(element.childNodes).map(sanitizeNode).join('');
+
+    // Etiquetes no permeses: conservar només el contingut
+    if (!allowedTags.has(tag)) {
+      return children;
+    }
+
+    // Enllaços: permetre únicament protocols segurs
+    if (tag === 'a') {
+      const href = element.getAttribute('href')?.trim() ?? '';
+
+      if (!href) {
+        return children;
+      }
+
+      try {
+        const url = new URL(href, 'https://memoriaterrassa.cat');
+
+        if (!['http:', 'https:', 'mailto:'].includes(url.protocol)) {
+          return children;
+        }
+
+        return `<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${children}</a>`;
+      } catch {
+        return children;
+      }
+    }
+
+    if (tag === 'br') {
+      return '<br>';
+    }
+
+    // No conservar atributs HTML procedents de la base de dades
+    return `<${tag}>${children}</${tag}>`;
+  }
+
+  return Array.from(document.body.childNodes).map(sanitizeNode).join('');
+}
+
 function renderPersones(list?: PersonaRelacionada[] | null, categoria?: CategoriaPersona): string {
   if (!Array.isArray(list) || list.length === 0) return '-';
 
@@ -56,7 +163,7 @@ function renderPersones(list?: PersonaRelacionada[] | null, categoria?: Categori
       const text = escapeHtml(nom);
       const carrec = persona.carrec ? ` (${escapeHtml(persona.carrec)})` : '';
 
-      // Sin slug, mostrar únicamente texto.
+      // Sense slug, mostrar únicament text.
       if (!persona.slug?.trim() || !crearRuta) {
         return `${text}${carrec}`;
       }
@@ -81,6 +188,7 @@ function renderFitxaProcessat(dada: DetingutProcesat, lang: string): string {
     4,
     l
   );
+
   const llocDetencio = valorTextDesconegut(dada.lloc_detencio, 1, l);
 
   // Procés bàsic
@@ -101,6 +209,7 @@ function renderFitxaProcessat(dada: DetingutProcesat, lang: string): string {
     4,
     l
   );
+
   const dataSentencia = valorTextDesconegut(
     dada.sentencia_data?.trim() ? formatDatesForm(dada.sentencia_data) : null,
     4,
@@ -129,15 +238,27 @@ function renderFitxaProcessat(dada: DetingutProcesat, lang: string): string {
     4,
     l
   );
+
   const llocConsellGuerra = valorTextDesconegut(dada.lloc_consell_guerra, 2, l);
   const acusacio = valorTextDesconegut(dada.acusacio, 5, l);
   const acusacio2 = valorTextDesconegut(dada.acusacio_2, 5, l);
   const observacions = valorTextDesconegut(dada.observacions, 1, l);
 
-  //Dades tècniques
+  // Dades tècniques
   const persona_data_digitalitzacio = formatDatesForm(dada.persona_data_digitalitzacio);
   const persona_digitalitzador = valorTextDesconegut(dada.persona_digitalitzador, 5);
   const persona_introductor = valorTextDesconegut(dada.persona_introductor, 5, l);
+
+  // Resum i PDF
+  const resum = dada.resum?.trim() ?? '';
+  const resumHtml = resum ? sanitizeHtml(resum) : '';
+
+  const pdfFile = dada.pdf_url?.trim() ?? '';
+
+  const pdfHref =
+    pdfFile && !/[\\/]/.test(pdfFile) && /\.pdf$/i.test(pdfFile)
+      ? `${PDF_BASE_URL}${encodeURIComponent(pdfFile)}`
+      : '';
 
   return `
     <section class="negreta raleway mb-5">
@@ -189,35 +310,103 @@ function renderFitxaProcessat(dada: DetingutProcesat, lang: string): string {
       </div>
 
       <div style="margin-top:45px">
-        <h5><span class="negreta blau1">${t(LABELS_JUD, 's5_title', l)}</span></h5>
-        <p><span class="marro2">${t(LABELS_JUD, 'observations', l)}</span> <span class="blau1">${observacions}</span></p>
+
+        <h5>
+          <span class="negreta blau1">${t(LABELS_JUD, 's5_title', l)}</span>
+        </h5>
+
+        <p>
+          <span class="marro2">${t(LABELS_JUD, 'observations', l)}</span>
+          <span class="blau1">${observacions}</span>
+        </p>
+
+        ${
+          resumHtml
+            ? `
+              <div style="margin-top:25px">
+
+                <p>
+                  <span class="marro2">${t(LABELS_JUD, 's7_title', l)}</span>
+                </p>
+
+                <div class="blau1">
+                  ${resumHtml}
+                </div>
+
+              </div>
+            `
+            : ''
+        }
+
+        ${
+          pdfHref
+            ? `
+              <div style="margin-top:25px">
+
+                <a
+                  href="${escapeHtml(pdfHref)}"
+                  class="btn btn-danger"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="${t(LABELS_JUD, 'downloadPdf', l)}"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    style="vertical-align:middle; margin-right:6px"
+                    aria-hidden="true"
+                  >
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <path d="M14 2v6h6"/>
+                    <path d="M8 15h2a1.5 1.5 0 0 1 0 3H8v-6"/>
+                    <path d="M14 12v6h1a3 3 0 0 0 0-6h-1"/>
+                  </svg>
+
+                  ${t(LABELS_JUD, 'downloadPdf', l)}
+                </a>
+
+              </div>
+            `
+            : ''
+        }
+
       </div>
 
-        <div style="margin-top: 45px; background-color: #c2af96; color: black; padding: 20px; border-radius: 5px;">
-          <h5 style="color: black; font-weight: 600; margin-bottom: 12px;">
-              ${t(LABELS_JUD, 's6_title', l)}
-          </h5>
+      <div style="margin-top:45px; background-color:#c2af96; color:black; padding:20px; border-radius:5px;">
 
-          <div style="margin-bottom: 4px;">
-              <span style="color: #514333; font-weight: 500;">${t(LABELS_JUD, 'persona_digitalitzadcor', l)}</span>
-              <span>${persona_digitalitzador}</span>
-          </div>
+        <h5 style="color:black; font-weight:600; margin-bottom:12px;">
+          ${t(LABELS_JUD, 's6_title', l)}
+        </h5>
 
-          <div style="margin-bottom: 4px;">
-              <span style="color: #514333; font-weight: 500;">${t(LABELS_JUD, 'persona_data', l)}</span>
-              <span>${persona_data_digitalitzacio}</span>
-          </div>
+        <div style="margin-bottom:4px;">
+          <span style="color:#514333; font-weight:500;">${t(LABELS_JUD, 'persona_digitalitzadcor', l)}</span>
+          <span>${persona_digitalitzador}</span>
+        </div>
 
-          <div style="margin-bottom: 4px;">
-              <span style="color: #514333; font-weight: 500;">${t(LABELS_JUD, 'persona_introductor', l)}</span>
-              <span>${persona_introductor}</span>
-          </div>
+        <div style="margin-bottom:4px;">
+          <span style="color:#514333; font-weight:500;">${t(LABELS_JUD, 'persona_data', l)}</span>
+          <span>${persona_data_digitalitzacio}</span>
+        </div>
 
-          <div>
-              <span style="color: #514333; font-weight: 500;">${t(LABELS_JUD, 'arxiu', l)}</span>
-              <span>${t(LABELS_JUD, 'arxiu_consell', l)}</span>
-          </div>
+        <div style="margin-bottom:4px;">
+          <span style="color:#514333; font-weight:500;">${t(LABELS_JUD, 'persona_introductor', l)}</span>
+          <span>${persona_introductor}</span>
+        </div>
+
+        <div>
+          <span style="color:#514333; font-weight:500;">${t(LABELS_JUD, 'arxiu', l)}</span>
+          <span>${t(LABELS_JUD, 'arxiu_consell', l)}</span>
+        </div>
+
       </div>
+
     </section>
   `;
 }
