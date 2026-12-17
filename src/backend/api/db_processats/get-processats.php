@@ -60,7 +60,9 @@ if ($slug === 'fitxaRepressio') {
     anyDetingut,
     persona_digitalitzacio,
     persona_data_digitalitzacio,
-    persona_introduccio_dades
+    persona_introduccio_dades,
+    resum,
+    pdf_url
     FROM db_processats
     WHERE idPersona = :idPersona";
 
@@ -139,7 +141,9 @@ if ($slug === 'fitxaRepressio') {
 	        p.persona_data_digitalitzacio,
 	        p.persona_introduccio_dades,
             u1.nom AS persona_digitalitzador,
-            u2.nom AS persona_introductor
+            u2.nom AS persona_introductor,
+            p.resum,
+            p.pdf_url
 
         FROM db_processats AS p
         LEFT JOIN aux_procediment_judicial AS pj
@@ -458,7 +462,9 @@ if ($slug === 'fitxaRepressio') {
     p.observacions,
     p.persona_digitalitzacio,
     p.persona_data_digitalitzacio,
-    p.persona_introduccio_dades
+    p.persona_introduccio_dades,
+    p.resum,
+    p.pdf_url
 
     FROM db_processats AS p
     WHERE p.id = :id";

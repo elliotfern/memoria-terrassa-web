@@ -12,6 +12,7 @@ import {
 } from '../../../../services/fetchData/handleDelete';
 import { auxiliarMultiSelect } from '../../../../services/fetchData/auxiliarMultipleSelect';
 import { ENV } from '../../../../config/env';
+import 'trix'; // carga Trix (extiende el DOM con <trix-editor>)
 
 interface Fitxa {
   [key: string]: unknown;
@@ -41,6 +42,8 @@ interface Fitxa {
   persona_digitalitzacio: number;
   persona_data_digitalitzacio: string;
   persona_introduccio_dades: number;
+  resum: string;
+  pdf_url: string;
 }
 
 interface EspaiRow {
@@ -63,6 +66,38 @@ type Column<T> = {
   field: keyof T;
   render?: (value: T[keyof T], row: T) => string;
 };
+
+/** Espera a que exista un trix-editor vinculado a un input concreto y devuelve ese editor */
+async function getTrixEditorForInput(
+  inputId: string,
+  timeoutMs = 2000
+): Promise<HTMLTrixEditorElement> {
+  const start = performance.now();
+  while (performance.now() - start < timeoutMs) {
+    const editor = document.querySelector(
+      `trix-editor[input="${inputId}"]`
+    ) as HTMLTrixEditorElement | null;
+
+    if (editor && editor.editor) return editor;
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  throw new Error(`Trix editor no inicializado para input="${inputId}"`);
+}
+
+/** Carga HTML en el editor Trix (y sincroniza el hidden input) de forma robusta */
+async function setTrixHTML(inputId: string, html: string | undefined | null) {
+  const safe = html ?? '';
+  const hidden = document.getElementById(inputId) as HTMLInputElement | null;
+  if (hidden) hidden.value = safe; // asegura el valor en el hidden
+
+  try {
+    const editorEl = await getTrixEditorForInput(inputId);
+
+    editorEl.editor.loadHTML(safe);
+  } catch {
+    // Si no logramos coger el editor a tiempo, al menos queda el hidden con el valor
+  }
+}
 
 export async function llistatDetingutConsellGuerra(idRepresaliat: number) {
   const isAdmin = await getIsAdmin();
@@ -201,6 +236,9 @@ export async function formDetingutConsellGuerra(idRepresaliat: number, id?: numb
 
   let response: Fitxa | null = null;
 
+  // IDs de tus inputs (coinciden con tu HTML)
+  const INPUT_CA = 'resum';
+
   const data2 = await fetchDataGet<Fitxa>(
     `${ENV.apiBaseUrl}/dades_personals/get/?type=nomCognoms&id=${idRepresaliat}`
   );
@@ -259,6 +297,12 @@ export async function formDetingutConsellGuerra(idRepresaliat: number, id?: numb
   }
 
   renderFormInputs(data);
+
+  // Contenido de resum
+  const resum = (data.resum as string) ?? (data.resum as string) ?? '';
+
+  // Carga robusta en Trix (después de que Trix se haya inicializado)
+  await setTrixHTML(INPUT_CA, resum);
 
   if (
     btn1 &&

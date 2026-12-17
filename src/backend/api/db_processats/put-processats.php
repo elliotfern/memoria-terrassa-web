@@ -143,6 +143,9 @@ $persona_introduccio_dades = !isset($data['persona_introduccio_dades']) || $data
     ? NULL
     : $data['persona_introduccio_dades'];
 
+    $resum = !empty($data['resum']) ? $data['resum'] : NULL;
+    $pdf_url = !empty($data['pdf_url']) ? $data['pdf_url'] : NULL;
+
 // Conectar a la base de datos con PDO (asegúrate de modificar los detalles de la conexión)
 try {
 
@@ -177,7 +180,9 @@ try {
             num_registre = :num_registre,
             persona_digitalitzacio = :persona_digitalitzacio, 
             persona_data_digitalitzacio = :persona_data_digitalitzacio,
-            persona_introduccio_dades = :persona_introduccio_dades
+            persona_introduccio_dades = :persona_introduccio_dades,
+            pdf_url = :pdf_url,
+            resum = :resum
         WHERE id = :id;";
 
     // Preparar la consulta
@@ -214,6 +219,9 @@ try {
     $stmt->bindParam(':persona_digitalitzacio', $persona_digitalitzacio, PDO::PARAM_INT);
     $stmt->bindParam(':persona_data_digitalitzacio', $persona_data_digitalitzacio, PDO::PARAM_STR);
     $stmt->bindParam(':persona_introduccio_dades', $persona_introduccio_dades, PDO::PARAM_INT);
+
+    $stmt->bindParam(':resum', $resum, PDO::PARAM_STR);
+    $stmt->bindParam(':pdf_url', $pdf_url, PDO::PARAM_STR);
 
     // Ejecutar la consulta
     $stmt->execute();

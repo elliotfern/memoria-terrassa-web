@@ -392,6 +392,26 @@
                     </select>
                 </div>
 
+                <h4>PDF Transcripció consell de guerra</h4>
+
+                <div class="col-md-12 mb-12">
+                    <label for="pdf_url" class="form-label negreta">URL PDF consell de guerra:</label>
+                    <input type="text" class="form-control" id="pdf_url" name="pdf_url" value="">
+                </div>
+
+                 <h4>Resum consell de guerra</h4>
+
+                <!-- Crear el editor de texto -->
+                <div class="col-md-12">
+                    <label for="resum" class="form-label negreta">Resum (català):</label>
+                    <!-- Campo oculto que almacena el valor de Trix -->
+                    <input id="resum" type="hidden" name="resum" value="">
+
+                    <!-- Editor Trix -->
+                    <trix-editor input="resum"></trix-editor>
+                </div>
+
+
                 <h4>CAMPS ANTICS A ELIMINAR</h4>
 
                 <div class="col-md-4 mb-4">

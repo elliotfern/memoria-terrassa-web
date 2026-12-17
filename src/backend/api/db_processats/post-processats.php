@@ -147,6 +147,9 @@ $persona_introduccio_dades = !isset($data['persona_introduccio_dades']) || $data
     : $data['persona_introduccio_dades'];
 
 
+    $resum = !empty($data['resum']) ? $data['resum'] : NULL;
+    $pdf_url = !empty($data['pdf_url']) ? $data['pdf_url'] : NULL;
+
 // Conectar a la base de datos con PDO (asegúrate de modificar los detalles de la conexión)
 try {
 
@@ -158,12 +161,12 @@ try {
     idPersona, tipus_procediment, tipus_judici, num_causa,
     data_inici_proces, secretari_instructor, jutjat, any_inicial,
     any_final, consell_guerra_data, lloc_consell_guerra, ponent, tribunal_vocals, acusacio, acusacio_2, testimoni_acusacio,
-    sentencia_data, sentencia, pena, commutacio, observacions, anyDetingut, data_detencio, lloc_detencio, num_registre, copia_exp, persona_digitalitzacio, persona_data_digitalitzacio, persona_introduccio_dades
+    sentencia_data, sentencia, pena, commutacio, observacions, anyDetingut, data_detencio, lloc_detencio, num_registre, copia_exp, persona_digitalitzacio, persona_data_digitalitzacio, persona_introduccio_dades, pdf_url, resum
         ) VALUES (
     :idPersona, :tipus_procediment, :tipus_judici, :num_causa,
     :data_inici_proces, :secretari_instructor, :jutjat, :any_inicial,
     :any_final, :consell_guerra_data, :lloc_consell_guerra, :ponent, :tribunal_vocals, :acusacio, :acusacio_2, :testimoni_acusacio,
-    :sentencia_data, :sentencia, :pena, :commutacio, :observacions, :anyDetingut, :data_detencio, :lloc_detencio, :num_registre, :copia_exp, :persona_digitalitzacio, :persona_data_digitalitzacio, :persona_introduccio_dades
+    :sentencia_data, :sentencia, :pena, :commutacio, :observacions, :anyDetingut, :data_detencio, :lloc_detencio, :num_registre, :copia_exp, :persona_digitalitzacio, :persona_data_digitalitzacio, :persona_introduccio_dades, :pdf_url, :resum
 )";
 
     // Preparar la consulta
@@ -200,6 +203,9 @@ try {
      $stmt->bindParam(':persona_digitalitzacio', $persona_digitalitzacio, PDO::PARAM_INT);
     $stmt->bindParam(':persona_data_digitalitzacio', $persona_data_digitalitzacio, PDO::PARAM_STR);
     $stmt->bindParam(':persona_introduccio_dades', $persona_introduccio_dades, PDO::PARAM_INT);
+
+    $stmt->bindParam(':resum', $resum, PDO::PARAM_STR);
+    $stmt->bindParam(':pdf_url', $pdf_url, PDO::PARAM_STR);
 
     // Ejecutar la consulta
     $stmt->execute();
