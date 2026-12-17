@@ -325,11 +325,11 @@ function renderFitxaProcessat(dada: DetingutProcesat, lang: string): string {
             ? `
               <div style="margin-top:25px">
 
-                <p>
-                  <span class="marro2">${t(LABELS_JUD, 's7_title', l)}</span>
-                </p>
+               <h5>
+                  <span class="negreta blau1">${t(LABELS_JUD, 's7_title', l)}</span>
+                </h5>
 
-                <div class="blau1">
+                  <div class="blau1">
                   ${resumHtml}
                 </div>
 
