@@ -27,11 +27,14 @@ import { ProcessatTOPData } from '../../types/TribunalOrdenPublico';
 import { tab18ComiteRelacionsSolidaritat } from './tabs-repressio/tab18-comiteRelacionsSolidaritat';
 import { tab19CampsTreball } from './tabs-repressio/tab19-campsTreball';
 import { tab20BatalloPresos } from './tabs-repressio/tab20-batalloPresos';
+import { DetingutProcesat } from '../../types/DetingutProcesat';
+
+type FitxaCategoria = FitxaJudicial | DetingutProcesat;
 
 // Mostrar la información dependiendo de la categoría
 export const fitxaTipusRepressio = async (
   categoriaNumerica: string,
-  fitxa2: FitxaJudicial | FitxaJudicial[],
+  fitxa2: FitxaCategoria | FitxaCategoria[],
   lang: string
 ): Promise<void> => {
   const divInfo = document.getElementById('fitxa-categoria');
@@ -61,8 +64,25 @@ export const fitxaTipusRepressio = async (
 `;
 
   // La categoría 6 procesa todos los registros conjuntamente.
+
   if (catNum === 6) {
-    htmlContent = tab6Detingut(dades as DetingutGUData[], htmlContent, lang);
+    const detinguts = dades.filter(
+      (dada): dada is DetingutProcesat =>
+        'persona_data_digitalitzacio' in dada &&
+        typeof dada.persona_data_digitalitzacio === 'string' &&
+        typeof dada.persona_digitalitzador === 'string' &&
+        typeof dada.persona_introductor === 'string'
+    );
+
+    if (detinguts.length !== dades.length) {
+      console.error(
+        "Les dades de la categoria 6 no tenen l'estructura esperada de DetingutProcesat."
+      );
+
+      htmlContent += '<div class="text-danger">Error en el format de les dades.</div>';
+    } else {
+      htmlContent = tab6Detingut(detinguts, htmlContent, lang);
+    }
   } else {
     // Las demás categorías procesan los registros individualmente.
     for (const dada of dades) {

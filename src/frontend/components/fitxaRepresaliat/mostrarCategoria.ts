@@ -2,10 +2,17 @@ import { ENV } from '../../config/env';
 import { getApiArray } from '../../services/api/http';
 import { FitxaJudicial } from '../../types/types';
 import { fitxaTipusRepressio } from './tab_tipus_repressio';
+import { DetingutProcesat } from '../../types/DetingutProcesat';
 
-const categoriaCache: { [key: string]: FitxaJudicial | FitxaJudicial[] } = {};
+type FitxaCategoria = FitxaJudicial | DetingutProcesat;
 
-export async function mostrarCategoria(categoriaNumerica: string, idPersona: number, lang: string): Promise<void> {
+const categoriaCache: Record<string, FitxaCategoria[]> = {};
+
+export async function mostrarCategoria(
+  categoriaNumerica: string,
+  idPersona: number,
+  lang: string
+): Promise<void> {
   const divInfo = document.getElementById('fitxa-categoria');
   if (!divInfo) return;
 
@@ -26,7 +33,13 @@ export async function mostrarCategoria(categoriaNumerica: string, idPersona: num
     </div>`;
 
     try {
-      const fitxes: FitxaJudicial[] = await getApiArray<FitxaJudicial>(urlAjax2);
+      let fitxes: FitxaCategoria[];
+
+      if (Number(categoriaNumerica) === 6) {
+        fitxes = await getApiArray<DetingutProcesat>(urlAjax2);
+      } else {
+        fitxes = await getApiArray<FitxaJudicial>(urlAjax2);
+      }
 
       if (fitxes.length === 0) {
         divInfo.innerHTML = `<p class="text-danger">⚠️ No s'han trobat dades.</p>`;
@@ -37,10 +50,11 @@ export async function mostrarCategoria(categoriaNumerica: string, idPersona: num
       divInfo.innerHTML = '';
       categoriaCache[categoriaNumerica] = fitxes;
 
-      fitxaTipusRepressio(categoriaNumerica, fitxes, lang);
+      await fitxaTipusRepressio(categoriaNumerica, fitxes, lang);
     } catch (error) {
       console.error('Error al obtenir la informació de la categoria:', error);
-      divInfo.innerHTML = '<p class="text-danger">⚠️ Error al carregar les dades. Torna-ho a intentar més tard.</p>';
+      divInfo.innerHTML =
+        '<p class="text-danger">⚠️ Error al carregar les dades. Torna-ho a intentar més tard.</p>';
     }
   } else {
     const fitxa2 = categoriaCache[categoriaNumerica];
@@ -50,7 +64,11 @@ export async function mostrarCategoria(categoriaNumerica: string, idPersona: num
   }
 }
 
-function getApiUrlForCategoria(categoriaNumerica: string, idPersona: number, baseUrl: string): string | null {
+function getApiUrlForCategoria(
+  categoriaNumerica: string,
+  idPersona: number,
+  baseUrl: string
+): string | null {
   switch (parseInt(categoriaNumerica)) {
     case 1:
       return `${baseUrl}/afusellats/get/fitxaId?id=${idPersona}`;
